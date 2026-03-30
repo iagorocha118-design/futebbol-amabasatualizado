@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>SNIPER V4 FINAL</title></head>
+<body>
+<h2>SNIPER V4 (Histórico ATIVO)</h2>
+
+<script>
+function validarHistorico(time){
+ let jogos=time||[];
+ let marcou=0, sem=0, btts=0;
+
+ jogos.forEach(j=>{
+  if(j.gf>0) marcou++;
+  else sem++;
+  if(j.gf>0 && j.ga>0) btts++;
+ });
+
+ if(marcou<3) return false;
+ if(sem>=3) return false;
+ if(btts<2) return false;
+
+ return true;
+}
+
+function analisar(game){
+ let okCasa=validarHistorico(game.homeRecent);
+ let okFora=validarHistorico(game.awayRecent);
+
+ if(!okCasa || !okFora){
+  return "EVITAR";
+ }
+
+ return "LIBERADO";
+}
+
+console.log("SNIPER V4 COM HISTÓRICO ATIVO");
+</script>
+
+</body>
+</html>
